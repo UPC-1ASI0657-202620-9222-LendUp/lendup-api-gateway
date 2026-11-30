@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- CORS propio para el simulador de Mercado Pago: su formulario llega a Pagos aunque se envíe con el origen del gateway (antes el gateway respondía 403 al pulsar «Aprobar pago»).
 - Ruta del simulador de Mercado Pago (`/simulador/mercado-pago/**`) hacia Pagos: en modo simulado, la página de pago se abre a través del gateway.
 - Rutas de Préstamos (`/prestamos/**` y `/calendario`) hacia `LOANS_SERVICE_URL`, con fallback al monolito. Pruebas de enrutamiento de cada ruta.
 - Evidencias e Incidencias con ruta propia (`EVIDENCE_SERVICE_URL`, con fallback al monolito), antes de la general de Préstamos: su microservicio se conecta sin tocar código.
