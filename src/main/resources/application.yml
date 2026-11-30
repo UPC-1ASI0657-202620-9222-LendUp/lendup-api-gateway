@@ -30,7 +30,7 @@ spring:
             - id: payments
               uri: ${PAYMENTS_SERVICE_URL:http://localhost:8082}
               predicates:
-                - Path=/api/v1/medios-pago,/api/v1/pagos,/api/v1/pagos/**,/api/v1/garantias,/api/v1/garantias/**,/api/v1/webhooks/mercado-pago
+                - Path=/api/v1/medios-pago,/api/v1/pagos,/api/v1/pagos/**,/api/v1/garantias,/api/v1/garantias/**,/api/v1/webhooks/mercado-pago,/api/v1/simulador/mercado-pago/**
             - id: notifications
               uri: ${NOTIFICATIONS_SERVICE_URL:http://localhost:8083}
               predicates:

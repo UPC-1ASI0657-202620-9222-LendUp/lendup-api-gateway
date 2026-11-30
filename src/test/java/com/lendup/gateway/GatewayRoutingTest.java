@@ -74,6 +74,8 @@ class GatewayRoutingTest {
       "GET,    /api/v1/prestamos/c3333333/transacciones,    payments",
       "GET,    /api/v1/prestamos/c3333333/desglose-pago,    payments",
       "POST,   /api/v1/webhooks/mercado-pago,               payments",
+      "GET,    /api/v1/simulador/mercado-pago/checkout/t1,  payments",
+      "POST,   /api/v1/simulador/mercado-pago/checkout/t1,  payments",
       "GET,    /api/v1/notificaciones,                      notifications",
       "PATCH,  /api/v1/notificaciones/9b1d2c3e,             notifications",
       "POST,   /api/v1/solicitudes,                         reservations",
