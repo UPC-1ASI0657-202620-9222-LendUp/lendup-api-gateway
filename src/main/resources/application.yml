@@ -15,6 +15,12 @@ spring:
             - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials Vary X-Correlation-ID, RETAIN_FIRST
           globalcors:
             cors-configurations:
+              # Simulador de Mercado Pago (solo con MERCADOPAGO_MODE=simulado en Pagos): su página envía el
+              # formulario con el origen del propio gateway. Sin credenciales; va antes de la regla general.
+              '[/api/v1/simulador/mercado-pago/**]':
+                allowed-origin-patterns: '*'
+                allowed-methods: [GET, POST]
+                allowed-headers: [Content-Type]
               '[/api/**]':
                 allowed-origin-patterns: ${CORS_ORIGINS:http://localhost:5173}
                 allowed-methods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
