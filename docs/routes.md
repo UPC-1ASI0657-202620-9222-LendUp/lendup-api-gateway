@@ -5,7 +5,7 @@ Las rutas se evalúan **en orden** y gana la primera que coincide. La prioridad 
 | # | Ruta (`Path`) | Destino | Variable |
 | --- | --- | --- | --- |
 | 1 | `/api/v1/prestamos/{id}/transacciones`, `/api/v1/prestamos/{id}/desglose-pago` | Pagos | `PAYMENTS_SERVICE_URL` |
-| 2 | `/api/v1/medios-pago`, `/api/v1/pagos/**`, `/api/v1/garantias/**`, `/api/v1/webhooks/mercado-pago` | Pagos | `PAYMENTS_SERVICE_URL` |
+| 2 | `/api/v1/medios-pago`, `/api/v1/pagos/**`, `/api/v1/garantias/**`, `/api/v1/webhooks/mercado-pago`, `/api/v1/simulador/mercado-pago/**` | Pagos | `PAYMENTS_SERVICE_URL` |
 | 3 | `/api/v1/notificaciones/**` | Notificaciones | `NOTIFICATIONS_SERVICE_URL` |
 | 4 | `/api/v1/solicitudes/**`, `/api/v1/reservas/**` | Reservas | `RESERVATIONS_SERVICE_URL` |
 | 5 | `/api/v1/catalogo`, `/api/v1/catalogo/**` | Catálogo (.NET 10) | `CATALOG_SERVICE_URL` (sin ella, monolito) |
