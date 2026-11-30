@@ -206,6 +206,16 @@ class GatewayRoutingTest {
         .exchange().expectStatus().isForbidden();
   }
 
+  /** The simulator page posts its own form with the gateway's origin, which is not a client web in CORS_ORIGINS. */
+  @Test
+  void simulatorFormReachesPaymentsFromAnyOrigin() {
+    client.post().uri("/api/v1/simulador/mercado-pago/checkout/t1").header("Origin", "https://gateway.lendup.example")
+        .header("Content-Type", "application/x-www-form-urlencoded").bodyValue("resultado=aprobado")
+        .exchange().expectStatus().isOk().expectBody().jsonPath("$.backend").isEqualTo("payments");
+    client.post().uri("/api/v1/pagos").header("Origin", "https://gateway.lendup.example")
+        .exchange().expectStatus().isForbidden();
+  }
+
   @Test
   void healthProbesArePublic() {
     client.get().uri("/actuator/health/liveness").exchange().expectStatus().isOk().expectBody().jsonPath("$.status").isEqualTo("UP");
